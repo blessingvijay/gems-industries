@@ -1,0 +1,1501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Gems Industries</title>
+<style>
+:root {
+  --bg:#0d0f14; --s1:#161a23; --s2:#1e2433; --s3:#262d3d;
+  --bd:#2e3650; --acc:#4f8ef7; --grn:#10d97e; --red:#f74f6a;
+  --ylw:#f7c44f; --txt:#e8ecf4; --t2:#8b95b0; --t3:#4d566e;
+  --r:12px; --rs:8px;
+  --sidebar-w: 220px;
+  --topbar-h: 56px;
+  --bottomnav-h: 64px;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+html,body{height:100%;overflow:hidden;}
+body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--txt);font-size:14px;}
+
+/* ===== SIDEBAR (desktop) ===== */
+#sidebar{
+  width:var(--sidebar-w);background:var(--s1);border-right:1px solid var(--bd);
+  position:fixed;top:0;left:0;height:100vh;display:flex;flex-direction:column;z-index:100;
+  transition:transform .25s ease;
+}
+.logo{padding:18px 18px 14px;border-bottom:1px solid var(--bd);}
+.logo h1{font-size:17px;font-weight:700;color:var(--acc);}
+.logo small{font-size:10px;color:var(--t3);}
+nav{flex:1;padding:10px;overflow-y:auto;}
+.nav-grp{font-size:10px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:1px;padding:12px 12px 4px;}
+.nav-btn{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:var(--rs);cursor:pointer;color:var(--t2);font-size:13px;font-weight:500;margin-bottom:2px;border:1px solid transparent;transition:all .15s;background:none;width:100%;text-align:left;}
+.nav-btn:hover{background:var(--s2);color:var(--txt);}
+.nav-btn.active{background:rgba(79,142,247,.12);color:var(--acc);border-color:rgba(79,142,247,.2);}
+.nav-icon{font-size:16px;width:22px;text-align:center;}
+
+/* Sidebar overlay (mobile) */
+#sidebar-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:99;backdrop-filter:blur(2px);}
+#sidebar-overlay.show{display:block;}
+
+/* ===== MAIN ===== */
+#main{
+  margin-left:var(--sidebar-w);
+  height:100vh;
+  display:flex;flex-direction:column;
+  overflow:hidden;
+}
+#topbar{
+  background:var(--s1);border-bottom:1px solid var(--bd);
+  padding:0 20px;height:var(--topbar-h);
+  display:flex;align-items:center;justify-content:space-between;
+  flex-shrink:0;z-index:50;
+}
+#topbar h2{font-size:16px;font-weight:700;}
+.topbar-left{display:flex;align-items:center;gap:10px;}
+#menu-btn{display:none;background:none;border:none;color:var(--txt);font-size:22px;cursor:pointer;padding:6px;line-height:1;}
+.live-badge{background:var(--grn);color:#000;font-size:10px;font-weight:700;padding:3px 8px;border-radius:20px;}
+#topdate{font-size:11px;color:var(--t2);}
+
+#content{
+  flex:1;overflow-y:auto;overflow-x:hidden;
+  padding:20px;
+  -webkit-overflow-scrolling:touch;
+}
+
+/* ===== BOTTOM NAV (mobile only) ===== */
+#bottom-nav{
+  display:none;
+  position:fixed;bottom:0;left:0;right:0;
+  height:var(--bottomnav-h);
+  background:var(--s1);border-top:1px solid var(--bd);
+  z-index:100;
+}
+.bnav-inner{display:flex;height:100%;}
+.bnav-btn{
+  flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:3px;background:none;border:none;color:var(--t2);cursor:pointer;font-size:9px;font-weight:600;
+  transition:color .15s;padding:6px 2px;
+}
+.bnav-btn .bni{font-size:20px;line-height:1;}
+.bnav-btn.active{color:var(--acc);}
+.bnav-more-menu{
+  position:fixed;bottom:var(--bottomnav-h);left:0;right:0;
+  background:var(--s1);border-top:1px solid var(--bd);
+  padding:12px;display:none;z-index:101;
+  animation:slideUp .2s ease;
+}
+.bnav-more-menu.show{display:block;}
+@keyframes slideUp{from{transform:translateY(10px);opacity:0}to{transform:translateY(0);opacity:1}}
+.more-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;}
+.more-item{
+  display:flex;flex-direction:column;align-items:center;gap:4px;
+  padding:10px 6px;border-radius:var(--rs);background:var(--s2);
+  border:1px solid var(--bd);cursor:pointer;font-size:10px;font-weight:600;color:var(--t2);
+}
+.more-item.active{background:rgba(79,142,247,.12);color:var(--acc);border-color:rgba(79,142,247,.2);}
+.more-item span:first-child{font-size:22px;}
+
+/* ===== PAGES ===== */
+.page{display:none;} .page.active{display:block;}
+
+/* ===== GRIDS ===== */
+.card{background:var(--s1);border:1px solid var(--bd);border-radius:var(--r);padding:16px;}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+
+/* ===== STAT CARDS ===== */
+.stat{background:var(--s1);border:1px solid var(--bd);border-radius:var(--r);padding:14px 16px;}
+.stat-label{font-size:10px;color:var(--t2);font-weight:600;margin-bottom:6px;line-height:1.3;}
+.stat-val{font-size:22px;font-weight:700;font-family:monospace;}
+.c-grn{color:var(--grn);} .c-red{color:var(--red);} .c-ylw{color:var(--ylw);} .c-acc{color:var(--acc);}
+
+/* ===== BUTTONS ===== */
+.btn{display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:var(--rs);font-size:13px;font-weight:600;cursor:pointer;border:none;transition:all .15s;font-family:inherit;white-space:nowrap;}
+.btn-p{background:var(--acc);color:#fff;} .btn-p:hover{background:#3a7df6;}
+.btn-g{background:var(--grn);color:#000;} .btn-g:hover{background:#0ec470;}
+.btn-r{background:var(--red);color:#fff;} .btn-r:hover{background:#f03558;}
+.btn-ghost{background:var(--s2);color:var(--txt);border:1px solid var(--bd);} .btn-ghost:hover{background:var(--s3);}
+.btn-sm{padding:7px 12px;font-size:12px;} .btn-xs{padding:4px 9px;font-size:11px;}
+
+/* ===== FORMS ===== */
+.fg{margin-bottom:13px;}
+label{display:block;font-size:11px;font-weight:700;color:var(--t2);margin-bottom:4px;text-transform:uppercase;letter-spacing:.4px;}
+input,select,textarea{width:100%;background:var(--s2);border:1px solid var(--bd);border-radius:var(--rs);color:var(--txt);padding:10px 12px;font-size:14px;font-family:inherit;outline:none;transition:border-color .15s;}
+input:focus,select:focus,textarea:focus{border-color:var(--acc);}
+input[type=number]{-moz-appearance:textfield;}
+input[type=number]::-webkit-inner-spin-button{opacity:1;}
+select option{background:var(--s2);}
+
+/* ===== TABLE ===== */
+.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+table{width:100%;border-collapse:collapse;min-width:500px;}
+th{text-align:left;padding:10px 12px;font-size:10px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:.7px;border-bottom:1px solid var(--bd);background:var(--s2);white-space:nowrap;}
+td{padding:11px 12px;font-size:13px;border-bottom:1px solid rgba(46,54,80,.4);}
+tr:last-child td{border-bottom:none;}
+tr:hover td{background:rgba(255,255,255,.02);}
+
+/* ===== PILLS ===== */
+.pill{display:inline-flex;align-items:center;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:700;}
+.pill-g{background:rgba(16,217,126,.15);color:var(--grn);}
+.pill-r{background:rgba(247,79,106,.15);color:var(--red);}
+.pill-y{background:rgba(247,196,79,.15);color:var(--ylw);}
+.pill-b{background:rgba(79,142,247,.15);color:var(--acc);}
+.pill-gr{background:var(--s3);color:var(--t2);}
+
+/* ===== MODAL ===== */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:200;display:flex;align-items:flex-end;justify-content:center;backdrop-filter:blur(3px);}
+.overlay.hide{display:none;}
+.modal{
+  background:var(--s1);border:1px solid var(--bd);
+  border-radius:var(--r) var(--r) 0 0;
+  padding:20px;width:100%;max-width:560px;
+  max-height:92vh;overflow-y:auto;
+  animation:modalUp .2s ease;
+}
+@keyframes modalUp{from{transform:translateY(20px);opacity:0}to{transform:translateY(0);opacity:1}}
+.modal-title{font-size:16px;font-weight:700;margin-bottom:16px;}
+.modal-footer{display:flex;gap:8px;margin-top:18px;justify-content:flex-end;}
+
+/* Modal drag handle */
+.modal::before{content:'';display:block;width:40px;height:4px;background:var(--bd);border-radius:2px;margin:-6px auto 14px;}
+
+/* ===== POS ===== */
+.pos-wrap{display:grid;grid-template-columns:1fr 340px;gap:16px;height:calc(100vh - var(--topbar-h) - 40px);}
+.prod-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;overflow-y:auto;align-content:start;padding-right:2px;}
+.prod-tile{background:var(--s1);border:1px solid var(--bd);border-radius:var(--r);padding:12px;cursor:pointer;transition:all .15s;text-align:center;-webkit-tap-highlight-color:rgba(79,142,247,.1);}
+.prod-tile:active{transform:scale(.97);}
+.prod-tile:hover{border-color:var(--acc);}
+.prod-img{width:50px;height:50px;object-fit:cover;border-radius:8px;margin:0 auto 8px;}
+.prod-icon{width:50px;height:50px;border-radius:8px;background:var(--s3);display:flex;align-items:center;justify-content:center;margin:0 auto 8px;font-size:20px;}
+.prod-name{font-size:12px;font-weight:600;margin-bottom:3px;}
+.prod-stock{font-size:11px;color:var(--t2);}
+
+/* Cart */
+.cart-panel{background:var(--s1);border:1px solid var(--bd);border-radius:var(--r);display:flex;flex-direction:column;overflow:hidden;}
+.cart-hdr{padding:12px 16px;border-bottom:1px solid var(--bd);display:flex;justify-content:space-between;align-items:center;font-weight:700;}
+.cart-body{flex:1;overflow-y:auto;padding:8px;-webkit-overflow-scrolling:touch;}
+.cart-item{background:var(--s2);border-radius:var(--rs);padding:10px;margin-bottom:7px;}
+.cart-item-top{display:flex;align-items:center;gap:8px;margin-bottom:8px;}
+.cart-item-name{flex:1;font-size:13px;font-weight:600;}
+.del-btn{background:none;border:none;color:var(--red);cursor:pointer;font-size:18px;padding:2px 6px;line-height:1;}
+.cart-item-bot{display:flex;align-items:center;gap:8px;}
+.price-wrap{flex:1;position:relative;}
+.price-wrap span{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--t2);font-size:13px;font-weight:600;}
+.price-input{padding-left:22px;font-size:13px;font-weight:700;color:var(--acc);}
+.qty-ctrl{display:flex;align-items:center;gap:5px;}
+.qty-btn{width:30px;height:30px;border-radius:6px;border:1px solid var(--bd);background:var(--s3);color:var(--txt);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;}
+.qty-btn:active{background:var(--acc);border-color:var(--acc);}
+.qty-inp{width:44px;text-align:center;font-size:13px;font-weight:700;padding:4px 4px;}
+.line-total{min-width:60px;text-align:right;font-size:13px;font-weight:700;color:var(--acc);font-family:monospace;}
+.cart-ftr{padding:12px 14px;border-top:1px solid var(--bd);}
+.sum-row{display:flex;justify-content:space-between;font-size:13px;padding:3px 0;color:var(--t2);}
+.sum-row.total{font-size:16px;font-weight:700;color:var(--txt);border-top:1px solid var(--bd);margin-top:6px;padding-top:8px;}
+.extra-row{display:grid;grid-template-columns:1fr 80px;gap:6px;margin:4px 0;}
+
+/* Mobile POS panel toggle */
+#mobile-cart-toggle{display:none;}
+
+/* ===== ENTITY CARDS ===== */
+.ent-card{background:var(--s1);border:1px solid var(--bd);border-radius:var(--r);overflow:hidden;}
+.ent-hdr{background:var(--s2);padding:12px 16px;display:flex;align-items:center;gap:10px;}
+.avatar{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex-shrink:0;}
+.ent-body{padding:12px 16px;}
+.ent-ftr{padding:10px 16px;border-top:1px solid var(--bd);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;}
+.pending-amt{font-size:18px;font-weight:700;color:var(--red);font-family:monospace;}
+
+/* ===== IMG UPLOAD ===== */
+.img-drop{border:2px dashed var(--bd);border-radius:var(--r);padding:18px;text-align:center;cursor:pointer;transition:all .15s;}
+.img-drop:hover,.img-drop:active{border-color:var(--acc);background:rgba(79,142,247,.05);}
+.img-prev{width:70px;height:70px;object-fit:cover;border-radius:8px;margin-top:8px;}
+
+/* ===== EXPENSE TAGS ===== */
+.etag{display:inline-flex;align-items:center;gap:5px;padding:7px 11px;border-radius:20px;font-size:12px;font-weight:600;background:var(--s2);border:1px solid var(--bd);cursor:pointer;transition:all .15s;}
+.etag.sel{background:rgba(79,142,247,.15);border-color:var(--acc);color:var(--acc);}
+
+/* ===== NOTIFICATION ===== */
+#notifs{position:fixed;top:14px;right:14px;z-index:999;width:min(290px, calc(100vw - 28px));}
+.notif{background:var(--s2);border:1px solid var(--bd);border-radius:var(--rs);padding:11px 14px;margin-bottom:7px;display:flex;gap:10px;animation:slideIn .25s ease;box-shadow:0 4px 20px rgba(0,0,0,.4);}
+@keyframes slideIn{from{transform:translateX(110%);opacity:0}to{transform:translateX(0);opacity:1}}
+
+/* ===== MISC ===== */
+.sep{height:1px;background:var(--bd);margin:12px 0;}
+.mb14{margin-bottom:14px;} .mb20{margin-bottom:16px;}
+.fb{display:flex;justify-content:space-between;align-items:center;}
+.sec-title{font-size:14px;font-weight:700;margin-bottom:12px;}
+.t-sm{font-size:12px;color:var(--t2);}
+.cat-wrap{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px;}
+.tabs{display:flex;gap:3px;background:var(--s2);padding:4px;border-radius:var(--rs);width:fit-content;overflow-x:auto;max-width:100%;}
+.tab{padding:6px 14px;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer;color:var(--t2);transition:all .15s;white-space:nowrap;}
+.tab.active{background:var(--s1);color:var(--txt);}
+.srch{position:relative;}
+.srch input{padding-left:34px;}
+.srch::before{content:'🔍';position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:13px;z-index:1;}
+::-webkit-scrollbar{width:4px;height:4px;}
+::-webkit-scrollbar-thumb{background:var(--bd);border-radius:2px;}
+
+/* ===== RESPONSIVE BREAKPOINTS ===== */
+
+/* Tablet: 768px - 1024px */
+@media (max-width:1024px) {
+  :root{--sidebar-w:200px;}
+  .g4{grid-template-columns:repeat(2,1fr);}
+  .pos-wrap{grid-template-columns:1fr 300px;}
+}
+
+/* Mobile: < 768px */
+@media (max-width:768px) {
+  :root{--topbar-h:52px;}
+
+  /* Hide desktop sidebar */
+  #sidebar{transform:translateX(-100%);}
+  #sidebar.open{transform:translateX(0);}
+
+  /* Show menu button */
+  #menu-btn{display:flex;}
+
+  /* Full width main */
+  #main{margin-left:0;padding-bottom:var(--bottomnav-h);}
+
+  /* Content padding */
+  #content{padding:14px;}
+
+  /* Show bottom nav */
+  #bottom-nav{display:flex;}
+
+  /* Grids */
+  .g2{grid-template-columns:1fr 1fr;}
+  .g3{grid-template-columns:1fr 1fr;}
+  .g4{grid-template-columns:1fr 1fr;}
+
+  /* Stats smaller */
+  .stat-val{font-size:18px;}
+
+  /* Topbar */
+  #topbar{padding:0 14px;}
+  #topdate{display:none;}
+
+  /* POS mobile layout */
+  .pos-wrap{
+    grid-template-columns:1fr;
+    height:auto;
+    gap:0;
+  }
+  .prod-section{display:block;}
+  .cart-panel{
+    position:fixed;bottom:var(--bottomnav-h);left:0;right:0;
+    height:0;overflow:hidden;
+    transition:height .3s ease;
+    border-radius:var(--r) var(--r) 0 0;
+    z-index:90;
+    box-shadow:0 -8px 30px rgba(0,0,0,.5);
+  }
+  .cart-panel.open{height:80vh;}
+  #mobile-cart-toggle{
+    display:flex;align-items:center;justify-content:space-between;
+    background:var(--acc);color:#fff;
+    padding:12px 18px;
+    border-radius:var(--r) var(--r) 0 0;
+    cursor:pointer;font-weight:700;font-size:14px;
+    position:fixed;bottom:var(--bottomnav-h);left:0;right:0;z-index:91;
+    box-shadow:0 -4px 20px rgba(0,0,0,.3);
+  }
+  #mobile-cart-toggle.elevated{bottom:calc(var(--bottomnav-h) + 56px);}
+  .cart-panel.open ~ #mobile-cart-toggle,
+  body.cart-open #mobile-cart-toggle{
+    border-radius:0;
+  }
+
+  /* Prod grid on mobile */
+  .prod-grid{grid-template-columns:repeat(auto-fill,minmax(100px,1fr));}
+  .prod-grid-wrap{max-height:calc(100vh - var(--topbar-h) - var(--bottomnav-h) - 70px);overflow-y:auto;}
+
+  /* Modal full from bottom */
+  .modal{border-radius:var(--r) var(--r) 0 0;max-height:96vh;}
+  .overlay{align-items:flex-end;}
+
+  /* Entity cards */
+  .g3.cust-grid{grid-template-columns:1fr;}
+
+  /* Buttons full width in action areas */
+  .btn-full-mob{width:100%;justify-content:center;}
+
+  /* Table scroll hint */
+  .tbl-wrap::after{
+    content:'← scroll →';
+    display:block;
+    text-align:center;
+    font-size:10px;
+    color:var(--t3);
+    padding:4px;
+  }
+}
+
+@media (max-width:400px) {
+  .g2{grid-template-columns:1fr;}
+  .g4{grid-template-columns:1fr 1fr;}
+  .stat-val{font-size:16px;}
+}
+
+/* Purchase item row */
+.pur-row{display:grid;grid-template-columns:1fr 80px 32px;gap:6px;align-items:center;margin-bottom:6px;}
+</style>
+</head>
+<body>
+
+<!-- Sidebar overlay (mobile) -->
+<div id="sidebar-overlay" onclick="closeSidebar()"></div>
+
+<!-- SIDEBAR -->
+<div id="sidebar">
+  <div class="logo">
+    <h1>Gems Industries</h1>
+    <small>Business Suite</small>
+  </div>
+  <nav>
+    <div class="nav-grp">Main</div>
+    <button class="nav-btn active" onclick="showPage('dashboard',this);closeSidebar()"><span class="nav-icon">📊</span>Dashboard</button>
+    <button class="nav-btn" onclick="showPage('pos',this);closeSidebar()"><span class="nav-icon">🛒</span>Point of Sale</button>
+    <div class="nav-grp">Management</div>
+    <button class="nav-btn" onclick="showPage('inventory',this);closeSidebar()"><span class="nav-icon">📦</span>Inventory</button>
+    <button class="nav-btn" onclick="showPage('purchase',this);closeSidebar()"><span class="nav-icon">🏪</span>Purchase</button>
+    <button class="nav-btn" onclick="showPage('expense',this);closeSidebar()"><span class="nav-icon">💸</span>Expenses</button>
+    <button class="nav-btn" onclick="showPage('labour',this);closeSidebar()"><span class="nav-icon">👷</span>Labour Salary</button>
+    <div class="nav-grp">Records</div>
+    <button class="nav-btn" onclick="showPage('customers',this);closeSidebar()"><span class="nav-icon">👥</span>Customers</button>
+    <button class="nav-btn" onclick="showPage('suppliers',this);closeSidebar()"><span class="nav-icon">🏢</span>Suppliers</button>
+    <button class="nav-btn" onclick="showPage('sales',this);closeSidebar()"><span class="nav-icon">📈</span>Sales History</button>
+  </nav>
+</div>
+
+<!-- MAIN -->
+<div id="main">
+  <div id="topbar">
+    <div class="topbar-left">
+      <button id="menu-btn" onclick="toggleSidebar()">☰</button>
+      <h2 id="page-title">Dashboard</h2>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;">
+      <span class="live-badge">● LIVE</span>
+      <span id="topdate"></span>
+    </div>
+  </div>
+
+  <div id="content">
+
+    <!-- DASHBOARD -->
+    <div id="page-dashboard" class="page active">
+      <div class="g4 mb20">
+        <div class="stat"><div class="stat-label">Revenue</div><div class="stat-val c-grn" id="d-rev">₹0</div></div>
+        <div class="stat"><div class="stat-label">Customer Pending</div><div class="stat-val c-red" id="d-cp">₹0</div></div>
+        <div class="stat"><div class="stat-label">Supplier Pending</div><div class="stat-val c-ylw" id="d-sp">₹0</div></div>
+        <div class="stat"><div class="stat-label">Total Expenses</div><div class="stat-val c-acc" id="d-exp">₹0</div></div>
+      </div>
+      <div class="g3 mb20">
+        <div class="stat"><div class="stat-label">Purchase Total</div><div class="stat-val c-acc" style="font-size:18px;" id="d-pur-tot">₹0</div></div>
+        <div class="stat"><div class="stat-label">Expenses Total</div><div class="stat-val c-ylw" style="font-size:18px;" id="d-exp-tot">₹0</div></div>
+        <div class="stat"><div class="stat-label">Labour Total</div><div class="stat-val c-grn" style="font-size:18px;" id="d-lab-tot">₹0</div></div>
+      </div>
+      <div class="g2">
+        <div class="card"><div class="sec-title">📋 Recent Sales</div><div id="d-sales" class="t-sm">No sales yet.</div></div>
+        <div class="card"><div class="sec-title">⚠️ Low Stock</div><div id="d-low" class="t-sm">All well stocked.</div></div>
+      </div>
+    </div>
+
+    <!-- POS -->
+    <div id="page-pos" class="page">
+      <div class="pos-wrap" id="pos-wrap">
+        <!-- Products side -->
+        <div style="display:flex;flex-direction:column;gap:10px;min-height:0;">
+          <div class="fb" style="gap:8px;flex-wrap:wrap;">
+            <div class="srch" style="flex:1;min-width:150px;"><input id="pos-srch" placeholder="Search products..." oninput="renderPOS()"></div>
+            <div class="tabs" id="pos-tabs"><div class="tab active" onclick="setCat('all',this)">All</div></div>
+          </div>
+          <div class="prod-grid-wrap">
+            <div class="prod-grid" id="pos-grid"></div>
+          </div>
+        </div>
+        <!-- Cart (desktop) -->
+        <div class="cart-panel" id="cart-panel">
+          <div class="cart-hdr"><span>🛒 Cart <span id="cart-count" style="font-size:12px;color:var(--t2);"></span></span><button class="btn btn-ghost btn-sm" onclick="clearCart()">Clear</button></div>
+          <div style="padding:10px 12px 0;border-bottom:1px solid var(--bd);">
+            <div class="fg" style="margin-bottom:8px;"><label>Customer Name</label><input id="pos-cust-name" placeholder="e.g. Ravi Kumar"></div>
+            <div class="fg" style="margin-bottom:8px;"><label>Customer Place</label><input id="pos-place" placeholder="e.g. Chennai"></div>
+            <div class="fg" style="margin-bottom:8px;"><label>Bill Date</label><input id="pos-date" type="date"></div>
+          </div>
+          <div class="cart-body" id="cart-body"><div style="text-align:center;color:var(--t3);padding:30px;"><div style="font-size:32px;margin-bottom:8px;">🛒</div>Add products</div></div>
+          <div class="cart-ftr">
+            <div class="fg mb14"><label>Discount (₹)</label><input type="number" id="c-disc" placeholder="0" oninput="updateTotals()"></div>
+            <label>Extra Charges</label>
+            <div class="extra-row" style="margin-top:5px;"><input type="text" id="el0" placeholder="e.g. Delivery"><input type="number" id="ea0" placeholder="₹0" oninput="updateTotals()"></div>
+            <div class="extra-row"><input type="text" id="el1" placeholder="e.g. Labour"><input type="number" id="ea1" placeholder="₹0" oninput="updateTotals()"></div>
+            <div class="sep"></div>
+            <div class="sum-row"><span>Subtotal</span><span id="c-sub" style="font-family:monospace;">₹0.00</span></div>
+            <div class="sum-row c-grn"><span>Discount</span><span id="c-d" style="font-family:monospace;">-₹0.00</span></div>
+            <div class="sum-row c-ylw"><span>Extra</span><span id="c-e" style="font-family:monospace;">+₹0.00</span></div>
+            <div class="sum-row total"><span>TOTAL</span><span id="c-tot" style="font-family:monospace;">₹0.00</span></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;">
+              <button class="btn btn-g" onclick="openCheckout(true)">✅ Paid</button>
+              <button class="btn btn-r" onclick="openCheckout(false)">💳 Credit</button>
+            </div>
+            <button class="btn btn-ghost" style="width:100%;margin-top:7px;justify-content:center;" onclick="printBill()">🖨️ Print Bill</button>
+          </div>
+        </div>
+      </div>
+      <!-- Mobile cart toggle bar -->
+      <div id="mobile-cart-toggle" onclick="toggleMobileCart()">
+        <span>🛒 Cart <span id="mob-cart-count">0 items</span></span>
+        <span id="mob-cart-total" style="font-family:monospace;">₹0.00 ▲</span>
+      </div>
+    </div>
+
+    <!-- INVENTORY -->
+    <div id="page-inventory" class="page">
+      <div class="fb mb20" style="gap:10px;flex-wrap:wrap;">
+        <div class="srch" style="flex:1;min-width:150px;"><input placeholder="Search..." oninput="renderInv(this.value)"></div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-ghost btn-sm" onclick="showModal('m-cats')">🏷️ Cats</button>
+          <button class="btn btn-p btn-sm" onclick="openProdModal()">+ Add</button>
+        </div>
+      </div>
+      <div class="card" style="padding:0;overflow:hidden;">
+        <div class="tbl-wrap">
+          <table><thead><tr><th>Img</th><th>Product</th><th>Category</th><th>Stock</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody id="inv-body"></tbody></table>
+        </div>
+      </div>
+    </div>
+
+    <!-- PURCHASE -->
+    <div id="page-purchase" class="page">
+      <div class="fb mb20"><div></div><button class="btn btn-p btn-sm" onclick="openPurModal()">+ New Purchase</button></div>
+      <div class="g2 mb20">
+        <div class="stat"><div class="stat-label">Total Purchases</div><div class="stat-val c-acc" id="pur-tot">₹0</div></div>
+        <div class="stat"><div class="stat-label">Pending to Suppliers</div><div class="stat-val c-red" id="pur-pend">₹0</div></div>
+      </div>
+      <div class="card" style="padding:0;overflow:hidden;">
+        <div class="tbl-wrap">
+          <table><thead><tr><th>Date</th><th>Supplier</th><th>Items</th><th>Total</th><th>Paid</th><th>Pending</th><th>Status</th><th></th></tr></thead>
+          <tbody id="pur-body"></tbody></table>
+        </div>
+      </div>
+    </div>
+
+    <!-- EXPENSES -->
+    <div id="page-expense" class="page">
+      <div class="fb mb20"><div></div><button class="btn btn-p btn-sm" onclick="showModal('m-exp')">+ Add Expense</button></div>
+      <div class="g3 mb20">
+        <div class="stat"><div class="stat-label">This Month</div><div class="stat-val c-red" id="exp-mo">₹0</div></div>
+        <div class="stat"><div class="stat-label">All Time</div><div class="stat-val c-acc" id="exp-all">₹0</div></div>
+        <div class="stat"><div class="stat-label">Top Category</div><div class="stat-val" id="exp-top" style="font-size:13px;margin-top:4px;">—</div></div>
+      </div>
+      <div class="card" style="padding:0;overflow:hidden;">
+        <div class="tbl-wrap">
+          <table><thead><tr><th>Date</th><th>Description</th><th>Category</th><th>Amount</th><th></th></tr></thead>
+          <tbody id="exp-body"></tbody></table>
+        </div>
+      </div>
+    </div>
+
+    <!-- LABOUR -->
+    <div id="page-labour" class="page">
+      <div class="fb mb20" style="gap:8px;flex-wrap:wrap;">
+        <div></div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-ghost btn-sm" onclick="printLabourReport()">🖨️ Print</button>
+          <button class="btn btn-p btn-sm" onclick="showModal('m-lab')">+ Add Entry</button>
+        </div>
+      </div>
+      <div class="g4 mb20">
+        <div class="stat"><div class="stat-label">Total Labour Cost</div><div class="stat-val c-red" id="lab-total">₹0</div></div>
+        <div class="stat"><div class="stat-label">Total Workers</div><div class="stat-val c-acc" id="lab-days">0</div></div>
+        <div class="stat"><div class="stat-label">Total Cement</div><div class="stat-val c-ylw" id="lab-cement">0 bags</div></div>
+        <div class="stat"><div class="stat-label">Blocks / Pavers</div><div class="stat-val c-grn" id="lab-blocks">0 / 0</div></div>
+      </div>
+      <div class="card" style="padding:0;overflow:hidden;">
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>Date</th><th>Description</th><th>Labour</th><th>Cement</th><th>Block</th><th>Paver</th><th>MHC</th><th>Vehicle</th><th>Labour ₹</th><th>Material ₹</th><th>MHC ₹</th><th>Vehicle ₹</th><th>Total</th><th></th></tr></thead>
+            <tbody id="lab-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- CUSTOMERS -->
+    <div id="page-customers" class="page">
+      <div class="fb mb20"><div class="sec-title" style="margin:0;">👥 Customer Cards</div><button class="btn btn-p btn-sm" onclick="showModal('m-acust')">+ Add</button></div>
+      <div class="g3 cust-grid" id="cust-cards"></div>
+    </div>
+
+    <!-- SUPPLIERS -->
+    <div id="page-suppliers" class="page">
+      <div class="fb mb20"><div class="sec-title" style="margin:0;">🏢 Supplier Cards</div><button class="btn btn-p btn-sm" onclick="showModal('m-asupp')">+ Add</button></div>
+      <div class="g3 cust-grid" id="supp-cards"></div>
+    </div>
+
+    <!-- SALES HISTORY -->
+    <div id="page-sales" class="page">
+      <div class="sec-title">📈 Sales History</div>
+      <div class="card" style="padding:0;overflow:hidden;">
+        <div class="tbl-wrap">
+          <table><thead><tr><th>#</th><th>Date</th><th>Customer</th><th>Items</th><th>Subtotal</th><th>Disc</th><th>Extra</th><th>Total</th><th>Status</th></tr></thead>
+          <tbody id="sales-body"></tbody></table>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /content -->
+</div><!-- /main -->
+
+<div id="notifs"></div>
+
+<!-- BOTTOM NAV -->
+<div id="bottom-nav">
+  <div class="bnav-inner">
+    <button class="bnav-btn active" data-page="dashboard" onclick="showPage('dashboard',null);setActiveBottomNav('dashboard')"><span class="bni">📊</span>Dashboard</button>
+    <button class="bnav-btn" data-page="pos" onclick="showPage('pos',null);setActiveBottomNav('pos')"><span class="bni">🛒</span>POS</button>
+    <button class="bnav-btn" data-page="inventory" onclick="showPage('inventory',null);setActiveBottomNav('inventory')"><span class="bni">📦</span>Inventory</button>
+    <button class="bnav-btn" data-page="sales" onclick="showPage('sales',null);setActiveBottomNav('sales')"><span class="bni">📈</span>Sales</button>
+    <button class="bnav-btn" onclick="toggleMoreMenu()" id="more-btn"><span class="bni">⋯</span>More</button>
+  </div>
+</div>
+
+<!-- More menu (mobile) -->
+<div id="bnav-more-menu" class="bnav-more-menu">
+  <div class="more-grid">
+    <div class="more-item" onclick="showPage('purchase',null);setActiveBottomNav('purchase');closeMoreMenu()"><span>🏪</span>Purchase</div>
+    <div class="more-item" onclick="showPage('expense',null);setActiveBottomNav('expense');closeMoreMenu()"><span>💸</span>Expenses</div>
+    <div class="more-item" onclick="showPage('labour',null);setActiveBottomNav('labour');closeMoreMenu()"><span>👷</span>Labour</div>
+    <div class="more-item" onclick="showPage('customers',null);setActiveBottomNav('customers');closeMoreMenu()"><span>👥</span>Customers</div>
+    <div class="more-item" onclick="showPage('suppliers',null);setActiveBottomNav('suppliers');closeMoreMenu()"><span>🏢</span>Suppliers</div>
+  </div>
+</div>
+
+<!-- ===== MODALS ===== -->
+
+<!-- Categories -->
+<div class="overlay hide" id="m-cats">
+  <div class="modal" style="max-width:420px;">
+    <div class="modal-title">🏷️ Manage Categories</div>
+    <div class="fg" style="display:flex;gap:8px;align-items:flex-end;">
+      <div style="flex:1;"><label>New Category</label><input id="new-cat" placeholder="e.g. Beverages" onkeydown="if(event.key==='Enter')addCat()"></div>
+      <button class="btn btn-p btn-sm" onclick="addCat()">+ Add</button>
+    </div>
+    <div id="cat-list" style="display:flex;flex-direction:column;gap:7px;max-height:260px;overflow-y:auto;"></div>
+    <div class="modal-footer"><button class="btn btn-ghost" style="flex:1;" onclick="hideModal('m-cats')">Done</button></div>
+  </div>
+</div>
+
+<!-- Add Product -->
+<div class="overlay hide" id="m-prod">
+  <div class="modal">
+    <div class="modal-title" id="prod-title">📦 Add Product</div>
+    <input type="hidden" id="prod-id">
+    <div class="fg"><label>Product Name</label><input id="prod-name" placeholder="e.g. Rice 1kg"></div>
+    <div class="fg"><label>Category</label><select id="prod-cat"></select></div>
+    <div class="g2">
+      <div class="fg"><label>Stock Qty</label><input id="prod-stock" type="number" placeholder="0"></div>
+      <div class="fg"><label>Low Stock Alert</label><input id="prod-low" type="number" placeholder="5"></div>
+    </div>
+    <div class="fg">
+      <label>Product Image</label>
+      <div class="img-drop" onclick="document.getElementById('prod-img-inp').click()">
+        <div>📷 Tap to upload image</div>
+        <div class="t-sm">PNG, JPG up to 5MB</div>
+        <img id="prod-img-prev" class="img-prev" style="display:none;">
+      </div>
+      <input type="file" id="prod-img-inp" accept="image/*" style="display:none" onchange="prevImg(this)">
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" style="flex:1;" onclick="hideModal('m-prod')">Cancel</button>
+      <button class="btn btn-p" style="flex:1;" onclick="saveProd()">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- Purchase -->
+<div class="overlay hide" id="m-pur">
+  <div class="modal">
+    <div class="modal-title">🏪 New Purchase</div>
+    <div class="fg"><label>Supplier Name</label><input id="pur-supp" placeholder="Supplier name" list="supp-dl"><datalist id="supp-dl"></datalist></div>
+    <div class="fg">
+      <label>Items</label>
+      <div id="pur-item-list" style="display:flex;flex-direction:column;gap:7px;margin-bottom:8px;"></div>
+      <button class="btn btn-ghost btn-sm" onclick="addPurItem()">+ Add Item</button>
+    </div>
+    <div class="g2">
+      <div class="fg"><label>Total Amount (₹)</label><input id="pur-total" type="number" placeholder="0" oninput="calcPurPend()"></div>
+      <div class="fg"><label>Amount Paid (₹)</label><input id="pur-paid" type="number" placeholder="0" oninput="calcPurPend()"></div>
+    </div>
+    <div class="card" style="background:var(--s2);padding:12px;">
+      <div class="fb"><span class="t-sm">Pending:</span><span class="pending-amt" id="pur-pend-disp">₹0.00</span></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" style="flex:1;" onclick="hideModal('m-pur')">Cancel</button>
+      <button class="btn btn-p" style="flex:1;" onclick="savePur()">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- Checkout -->
+<div class="overlay hide" id="m-checkout">
+  <div class="modal">
+    <div class="modal-title">💰 Complete Sale</div>
+    <div class="card" style="background:var(--s2);padding:14px;margin-bottom:14px;">
+      <div class="fb" style="padding:3px 0;"><span>Items</span><span id="co-items" style="font-family:monospace;">0</span></div>
+      <div class="fb" style="padding:3px 0;"><span>Subtotal</span><span id="co-sub" style="font-family:monospace;">₹0</span></div>
+      <div class="fb c-grn" style="padding:3px 0;"><span>Discount</span><span id="co-disc" style="font-family:monospace;">-₹0</span></div>
+      <div class="fb c-ylw" style="padding:3px 0;"><span>Extra</span><span id="co-extra" style="font-family:monospace;">+₹0</span></div>
+      <div class="sep"></div>
+      <div class="fb" style="font-size:20px;font-weight:700;"><span>TOTAL</span><span id="co-total" style="font-family:monospace;">₹0</span></div>
+    </div>
+    <div id="co-credit" style="display:none;">
+      <div class="fg"><label>Customer Name</label><input id="co-cname" placeholder="Customer name" list="cust-dl"><datalist id="cust-dl"></datalist></div>
+      <div class="fg"><label>Phone (optional)</label><input id="co-cphone" placeholder="+91 XXXXX XXXXX"></div>
+      <div class="card" style="background:rgba(247,79,106,.1);border-color:var(--red);padding:10px;font-size:12px;color:var(--red);font-weight:600;">⚠️ Amount will be added to customer pending balance</div>
+    </div>
+    <div id="co-paid">
+      <div class="fg"><label>Payment Method</label>
+        <select id="co-pay"><option>Cash</option><option>UPI</option><option>Card</option><option>Bank Transfer</option></select>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" style="flex:1;" onclick="hideModal('m-checkout')">Cancel</button>
+      <button class="btn btn-g" style="flex:1;" onclick="confirmSale()">Confirm Sale</button>
+    </div>
+  </div>
+</div>
+
+<!-- Expense -->
+<div class="overlay hide" id="m-exp">
+  <div class="modal">
+    <div class="modal-title">💸 Add Expense</div>
+    <div class="fg"><label>Description</label><input id="exp-desc" placeholder="e.g. Office rent"></div>
+    <div class="fg"><label>Amount (₹)</label><input id="exp-amt" type="number" placeholder="0"></div>
+    <div class="fg">
+      <label>Category</label>
+      <div class="cat-wrap" id="exp-cats">
+        <div class="etag sel" data-cat="Rent" onclick="selCat(this)">🏠 Rent</div>
+        <div class="etag" data-cat="Utilities" onclick="selCat(this)">💡 Utilities</div>
+        <div class="etag" data-cat="Salaries" onclick="selCat(this)">👷 Salaries</div>
+        <div class="etag" data-cat="Transport" onclick="selCat(this)">🚗 Transport</div>
+        <div class="etag" data-cat="Marketing" onclick="selCat(this)">📣 Marketing</div>
+        <div class="etag" data-cat="Supplies" onclick="selCat(this)">📋 Supplies</div>
+        <div class="etag" data-cat="Other" onclick="selCat(this)">📌 Other</div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" style="flex:1;" onclick="hideModal('m-exp')">Cancel</button>
+      <button class="btn btn-p" style="flex:1;" onclick="saveExp()">Add</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add Customer -->
+<div class="overlay hide" id="m-acust">
+  <div class="modal">
+    <div class="modal-title">👤 Add Customer</div>
+    <div class="fg"><label>Name</label><input id="ac-name" placeholder="Full name"></div>
+    <div class="fg"><label>Phone</label><input id="ac-phone" placeholder="+91 XXXXX XXXXX" type="tel"></div>
+    <div class="fg"><label>Email (optional)</label><input id="ac-email" placeholder="email@example.com" type="email"></div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" style="flex:1;" onclick="hideModal('m-acust')">Cancel</button>
+      <button class="btn btn-p" style="flex:1;" onclick="saveNewCust()">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add Supplier -->
+<div class="overlay hide" id="m-asupp">
+  <div class="modal">
+    <div class="modal-title">🏢 Add Supplier</div>
+    <div class="fg"><label>Name</label><input id="as-name" placeholder="Company / Supplier name"></div>
+    <div class="fg"><label>Phone</label><input id="as-phone" placeholder="+91 XXXXX XXXXX" type="tel"></div>
+    <div class="fg"><label>Email (optional)</label><input id="as-email" placeholder="email@example.com" type="email"></div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" style="flex:1;" onclick="hideModal('m-asupp')">Cancel</button>
+      <button class="btn btn-p" style="flex:1;" onclick="saveNewSupp()">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- Pay Pending -->
+<div class="overlay hide" id="m-pay">
+  <div class="modal">
+    <div class="modal-title" id="pay-title">Record Payment</div>
+    <div class="card" style="background:var(--s2);padding:12px;margin-bottom:14px;">
+      <div class="fb"><span class="t-sm">Current Pending:</span><span class="pending-amt" id="pay-cur">₹0</span></div>
+    </div>
+    <div class="fg"><label>Amount (₹)</label><input id="pay-amt" type="number" placeholder="0"></div>
+    <input type="hidden" id="pay-type"><input type="hidden" id="pay-id">
+    <div class="modal-footer">
+      <button class="btn btn-ghost" style="flex:1;" onclick="hideModal('m-pay')">Cancel</button>
+      <button class="btn btn-g" style="flex:1;" onclick="recordPay()">Record</button>
+    </div>
+  </div>
+</div>
+
+<!-- Labour Modal -->
+<div class="overlay hide" id="m-lab">
+  <div class="modal">
+    <div class="modal-title">👷 Add Labour Entry</div>
+    <div class="fg"><label>Date</label><input id="lab-date" type="date"></div>
+    <div class="fg"><label>Work Description</label><input id="lab-desc" placeholder="e.g. Foundation digging"></div>
+
+    <div style="font-size:12px;font-weight:700;color:var(--acc);margin-bottom:8px;padding-bottom:5px;border-bottom:1px solid var(--bd);">👷 Labour</div>
+    <div class="g2">
+      <div class="fg"><label>Labour Qty</label><input id="lab-qty" type="number" placeholder="e.g. 5" min="0" oninput="calcLabTotal()"></div>
+      <div class="fg"><label>Daily Wage (₹)</label><input id="lab-wage" type="number" placeholder="e.g. 500" oninput="calcLabTotal()"></div>
+    </div>
+
+    <div style="font-size:12px;font-weight:700;color:var(--ylw);margin-bottom:8px;padding-bottom:5px;border-bottom:1px solid var(--bd);">🧱 Materials</div>
+    <div class="g2">
+      <div class="fg"><label>Cement Qty (bags)</label><input id="lab-cement-qty" type="number" placeholder="0" min="0" oninput="calcLabTotal()"></div>
+      <div class="fg"><label>Cement Rate/bag (₹)</label><input id="lab-cement-rate" type="number" placeholder="e.g. 380" min="0" oninput="calcLabTotal()"></div>
+    </div>
+    <div class="g2">
+      <div class="fg"><label>Block Qty</label><input id="lab-block-qty" type="number" placeholder="0" min="0" oninput="calcLabTotal()"></div>
+      <div class="fg"><label>Block Rate (₹)</label><input id="lab-block-rate" type="number" placeholder="e.g. 45" min="0" oninput="calcLabTotal()"></div>
+    </div>
+    <div class="g2">
+      <div class="fg"><label>Paver Qty</label><input id="lab-paver-qty" type="number" placeholder="0" min="0" oninput="calcLabTotal()"></div>
+      <div class="fg"><label>Paver Rate (₹)</label><input id="lab-paver-rate" type="number" placeholder="e.g. 60" min="0" oninput="calcLabTotal()"></div>
+    </div>
+
+    <div style="font-size:12px;font-weight:700;color:var(--grn);margin-bottom:8px;padding-bottom:5px;border-bottom:1px solid var(--bd);">📋 Extra Details</div>
+    <div class="g2">
+      <div class="fg"><label>MHC Qty</label><input id="lab-mhc-qty" type="number" placeholder="0" min="0" oninput="calcLabTotal()"></div>
+      <div class="fg"><label>MHC Rate (₹)</label><input id="lab-mhc-rate" type="number" placeholder="e.g. 200" min="0" oninput="calcLabTotal()"></div>
+    </div>
+    <div class="g2">
+      <div class="fg"><label>Vehicle Trips</label><input id="lab-vehicle-trip" type="number" placeholder="0" min="0" oninput="calcLabTotal()"></div>
+      <div class="fg"><label>Rate/Trip (₹)</label><input id="lab-vehicle-rate" type="number" placeholder="e.g. 1500" min="0" oninput="calcLabTotal()"></div>
+    </div>
+
+    <div class="card" style="background:var(--s2);padding:12px;margin-bottom:4px;">
+      <div style="font-size:11px;font-weight:700;color:var(--t2);margin-bottom:8px;">COST BREAKDOWN</div>
+      <div style="display:flex;justify-content:space-between;font-size:12px;padding:2px 0;"><span>Labour</span><span id="lb-labour" style="font-family:monospace;color:var(--acc);">₹0</span></div>
+      <div style="display:flex;justify-content:space-between;font-size:12px;padding:2px 0;"><span>Cement</span><span id="lb-cement" style="font-family:monospace;color:var(--ylw);">₹0</span></div>
+      <div style="display:flex;justify-content:space-between;font-size:12px;padding:2px 0;"><span>Block</span><span id="lb-block" style="font-family:monospace;color:var(--ylw);">₹0</span></div>
+      <div style="display:flex;justify-content:space-between;font-size:12px;padding:2px 0;"><span>Paver</span><span id="lb-paver" style="font-family:monospace;color:var(--ylw);">₹0</span></div>
+      <div style="display:flex;justify-content:space-between;font-size:12px;padding:2px 0;"><span>MHC</span><span id="lb-mhc" style="font-family:monospace;color:var(--grn);">₹0</span></div>
+      <div style="display:flex;justify-content:space-between;font-size:12px;padding:2px 0;"><span>Vehicle</span><span id="lb-vehicle" style="font-family:monospace;color:var(--grn);">₹0</span></div>
+      <div style="height:1px;background:var(--bd);margin:7px 0;"></div>
+      <div style="display:flex;justify-content:space-between;font-size:16px;font-weight:700;">
+        <span>Grand Total</span>
+        <span id="lab-total-preview" style="font-family:monospace;color:var(--grn);">₹0.00</span>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" style="flex:1;" onclick="hideModal('m-lab')">Cancel</button>
+      <button class="btn btn-p" style="flex:1;" onclick="saveLab()">Save Entry</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ===== STATE =====
+const S = {
+  products:[], cart:[], sales:[], purchases:[], expenses:[],
+  customers:[], suppliers:[], categories:[], labour:[],
+  ids:{prod:1,sale:1,pur:1,exp:1,cust:1,supp:1,lab:1},
+  posCat:'all', isCreditSale:false
+};
+
+const $=id=>document.getElementById(id);
+const fmt=n=>'₹'+(+n||0).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
+const fmtK=n=>'₹'+(+n||0).toLocaleString('en-IN');
+
+// ===== MOBILE SIDEBAR =====
+function toggleSidebar(){
+  const sb=$('sidebar');
+  const ov=$('sidebar-overlay');
+  if(sb.classList.contains('open')){closeSidebar();}
+  else{sb.classList.add('open');ov.classList.add('show');}
+}
+function closeSidebar(){
+  $('sidebar').classList.remove('open');
+  $('sidebar-overlay').classList.remove('show');
+}
+
+// ===== BOTTOM NAV =====
+function setActiveBottomNav(page){
+  const morePgs=['purchase','expense','labour','customers','suppliers'];
+  document.querySelectorAll('.bnav-btn').forEach(b=>b.classList.remove('active'));
+  if(morePgs.includes(page)){
+    $('more-btn').classList.add('active');
+    document.querySelectorAll('.more-item').forEach(i=>{
+      i.classList.toggle('active', i.textContent.toLowerCase().includes(page.slice(0,4)));
+    });
+  } else {
+    const btn=document.querySelector(`.bnav-btn[data-page="${page}"]`);
+    if(btn) btn.classList.add('active');
+  }
+}
+let moreMenuOpen=false;
+function toggleMoreMenu(){
+  moreMenuOpen=!moreMenuOpen;
+  $('bnav-more-menu').classList.toggle('show',moreMenuOpen);
+}
+function closeMoreMenu(){
+  moreMenuOpen=false;
+  $('bnav-more-menu').classList.remove('show');
+}
+document.addEventListener('click',function(e){
+  if(moreMenuOpen && !e.target.closest('#bnav-more-menu') && !e.target.closest('#more-btn')){
+    closeMoreMenu();
+  }
+});
+
+// ===== MOBILE CART TOGGLE =====
+let cartOpen=false;
+function toggleMobileCart(){
+  cartOpen=!cartOpen;
+  $('cart-panel').classList.toggle('open',cartOpen);
+  const tog=$('mobile-cart-toggle');
+  const totalEl=tog.querySelector('#mob-cart-total');
+  if(cartOpen){
+    totalEl.textContent=getTotals().total.toLocaleString('en-IN',{minimumFractionDigits:2})+'₹ ▼';
+  } else {
+    updateMobCartBar();
+  }
+}
+function updateMobCartBar(){
+  const count=S.cart.reduce((s,i)=>s+i.qty,0);
+  const {total}=getTotals();
+  $('mob-cart-count').textContent=count+' item'+(count!==1?'s':'');
+  $('mob-cart-total').textContent='₹'+total.toLocaleString('en-IN',{minimumFractionDigits:2})+' ▲';
+  $('cart-count').textContent=count?`(${count})`:'';
+}
+
+// ===== NOTIFY =====
+function notify(title,msg,type='info'){
+  const icons={success:'✅',error:'❌',info:'ℹ️',warning:'⚠️'};
+  const d=document.createElement('div');
+  d.className='notif';
+  d.innerHTML=`<span>${icons[type]}</span><div><b style="display:block;margin-bottom:2px;">${title}</b><span style="font-size:12px;">${msg}</span></div>`;
+  $('notifs').appendChild(d);
+  setTimeout(()=>d.remove(),3500);
+}
+
+function showModal(id){
+  $(id).classList.remove('hide');
+  if(id==='m-cats') renderCatList();
+  if(id==='m-pur'){$('supp-dl').innerHTML=S.suppliers.map(s=>`<option value="${s.name}">`).join('');}
+  if(id==='m-lab'){
+    if(!$('lab-date').value) $('lab-date').value=new Date().toISOString().split('T')[0];
+    $('lab-total-preview').textContent='₹0.00';
+    ['lb-labour','lb-cement','lb-block','lb-paver','lb-mhc','lb-vehicle'].forEach(i=>$(i).textContent='₹0');
+  }
+  // Prevent body scroll when modal open
+  document.body.style.overflow='hidden';
+}
+function hideModal(id){
+  $(id).classList.add('hide');
+  document.body.style.overflow='';
+}
+
+// ===== NAVIGATION =====
+function showPage(page, btn){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  $('page-'+page).classList.add('active');
+  if(btn) btn.classList.add('active');
+  const titles={dashboard:'Dashboard',pos:'Point of Sale',inventory:'Inventory',purchase:'Purchase',expense:'Expenses',labour:'Labour Salary',customers:'Customers',suppliers:'Suppliers',sales:'Sales History'};
+  $('page-title').textContent=titles[page]||page;
+  // Scroll content to top
+  $('content').scrollTop=0;
+  if(page==='pos'){renderPOS();renderPOSTabs();}
+  if(page==='inventory') renderInv('');
+  if(page==='purchase') renderPur();
+  if(page==='expense') renderExp();
+  if(page==='customers') renderCusts();
+  if(page==='suppliers') renderSupps();
+  if(page==='sales') renderSales();
+  if(page==='dashboard') updateDash();
+  closeMoreMenu();
+}
+
+// ===== CATEGORIES =====
+function addCat(){
+  const v=$('new-cat').value.trim();
+  if(!v){notify('Error','Enter a name','error');return;}
+  if(S.categories.includes(v)){notify('Exists','Already exists','warning');return;}
+  S.categories.push(v);$('new-cat').value='';
+  renderCatList();renderPOSTabs();
+  notify('Done',`"${v}" added`,'success');
+}
+function delCat(i){
+  const c=S.categories[i];
+  if(S.products.some(p=>p.cat===c)){notify('In Use',`"${c}" used by products`,'warning');return;}
+  S.categories.splice(i,1);renderCatList();renderPOSTabs();
+  notify('Removed',`"${c}" deleted`,'info');
+}
+function renderCatList(){
+  const el=$('cat-list');
+  if(!S.categories.length){el.innerHTML='<div style="color:var(--t3);text-align:center;padding:14px;">No categories yet.</div>';return;}
+  el.innerHTML=S.categories.map((c,i)=>`
+    <div style="display:flex;align-items:center;justify-content:space-between;background:var(--s2);border:1px solid var(--bd);border-radius:var(--rs);padding:10px 12px;">
+      <span style="font-weight:600;">🏷️ ${c}</span>
+      <button class="btn btn-r btn-xs" onclick="delCat(${i})">Remove</button>
+    </div>`).join('');
+}
+function fillCatSelect(selId){
+  $(selId).innerHTML=S.categories.map(c=>`<option value="${c}">${c}</option>`).join('');
+}
+
+// ===== POS =====
+function renderPOSTabs(){
+  const tabs=$('pos-tabs');
+  tabs.innerHTML=`<div class="tab ${S.posCat==='all'?'active':''}" onclick="setCat('all',this)">All</div>`+
+    S.categories.map(c=>`<div class="tab ${S.posCat===c?'active':''}" onclick="setCat('${c}',this)">${c}</div>`).join('');
+}
+function setCat(c,el){
+  S.posCat=c;
+  document.querySelectorAll('#pos-tabs .tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');renderPOS();
+}
+function renderPOS(){
+  const q=$('pos-srch').value.toLowerCase();
+  const grid=$('pos-grid');
+  const prods=S.products.filter(p=>{
+    return (S.posCat==='all'||p.cat===S.posCat)&&p.name.toLowerCase().includes(q)&&p.stock>0;
+  });
+  if(!prods.length){grid.innerHTML='<div style="color:var(--t3);padding:40px;text-align:center;grid-column:1/-1;">No products found</div>';return;}
+  grid.innerHTML=prods.map(p=>`
+    <div class="prod-tile" onclick="addToCart(${p.id})">
+      ${p.img?`<img src="${p.img}" class="prod-img">`:`<div class="prod-icon">📦</div>`}
+      <div class="prod-name">${p.name}</div>
+      <div class="prod-stock" style="color:${p.stock<=p.low?'var(--red)':'var(--t2)'}">Stock: ${p.stock}</div>
+    </div>`).join('');
+}
+
+// ===== CART =====
+function addToCart(id){
+  const p=S.products.find(x=>x.id===id);
+  const ex=S.cart.find(x=>x.id===id);
+  if(ex){if(ex.qty>=p.stock){notify('Max','Only '+p.stock+' available','warning');return;}ex.qty++;}
+  else{S.cart.push({id:p.id,name:p.name,price:0,qty:1,maxStock:p.stock});}
+  renderCart();updateMobCartBar();
+}
+function renderCart(){
+  const el=$('cart-body');
+  if(!S.cart.length){
+    el.innerHTML='<div style="text-align:center;color:var(--t3);padding:28px;"><div style="font-size:28px;margin-bottom:8px;">🛒</div>Add products</div>';
+    updateTotals();return;
+  }
+  el.innerHTML=S.cart.map(item=>`
+    <div class="cart-item" data-id="${item.id}">
+      <div class="cart-item-top">
+        <div class="cart-item-name">${item.name}</div>
+        <button class="del-btn" onclick="removeItem(${item.id})">✕</button>
+      </div>
+      <div class="cart-item-bot">
+        <div class="price-wrap">
+          <span>₹</span>
+          <input class="price-input" type="number" placeholder="Price" value="${item.price||''}" oninput="updatePrice(${item.id},this.value)">
+        </div>
+        <div class="qty-ctrl">
+          <button class="qty-btn" onclick="changeQty(${item.id},-1)">−</button>
+          <input class="qty-inp" type="number" min="1" value="${item.qty}" oninput="setQty(${item.id},this.value)">
+          <button class="qty-btn" onclick="changeQty(${item.id},1)">+</button>
+        </div>
+        <div class="line-total">₹${((item.price||0)*item.qty).toLocaleString('en-IN')}</div>
+      </div>
+    </div>`).join('');
+  updateTotals();
+}
+function updatePrice(id,v){const item=S.cart.find(x=>x.id===id);if(item){item.price=parseFloat(v)||0;refreshLineTotal(id);}}
+function setQty(id,v){
+  const item=S.cart.find(x=>x.id===id);if(!item)return;
+  let q=parseInt(v)||1;if(q<1)q=1;
+  if(q>item.maxStock){q=item.maxStock;notify('Max','Only '+item.maxStock+' available','warning');}
+  item.qty=q;refreshLineTotal(id);
+}
+function changeQty(id,d){
+  const item=S.cart.find(x=>x.id===id);if(!item)return;
+  let q=item.qty+d;
+  if(q<1){removeItem(id);return;}
+  if(q>item.maxStock){notify('Max','Only '+item.maxStock+' available','warning');return;}
+  item.qty=q;
+  const el=$('cart-body').querySelector(`[data-id="${id}"]`);
+  if(el){el.querySelector('.qty-inp').value=q;el.querySelector('.line-total').textContent='₹'+((item.price||0)*q).toLocaleString('en-IN');}
+  updateTotals();updateMobCartBar();
+}
+function refreshLineTotal(id){
+  const item=S.cart.find(x=>x.id===id);if(!item)return;
+  const el=$('cart-body').querySelector(`[data-id="${id}"]`);
+  if(el) el.querySelector('.line-total').textContent='₹'+((item.price||0)*item.qty).toLocaleString('en-IN');
+  updateTotals();updateMobCartBar();
+}
+function removeItem(id){S.cart=S.cart.filter(x=>x.id!==id);renderCart();updateMobCartBar();}
+function clearCart(){
+  S.cart=[];
+  ['c-disc','el0','ea0','el1','ea1'].forEach(i=>$(i).value='');
+  $('pos-place').value='';
+  renderCart();updateMobCartBar();
+}
+function getTotals(){
+  const sub=S.cart.reduce((s,i)=>s+(i.price||0)*i.qty,0);
+  const disc=parseFloat($('c-disc').value)||0;
+  const extra=(parseFloat($('ea0').value)||0)+(parseFloat($('ea1').value)||0);
+  const total=Math.max(0,sub-disc+extra);
+  return{sub,disc,extra,total};
+}
+function updateTotals(){
+  const{sub,disc,extra,total}=getTotals();
+  $('c-sub').textContent=fmt(sub);
+  $('c-d').textContent='-'+fmt(disc);
+  $('c-e').textContent='+'+fmt(extra);
+  $('c-tot').textContent=fmt(total);
+  updateMobCartBar();
+}
+function openCheckout(isPaid){
+  if(!S.cart.length){notify('Empty','Add products first','warning');return;}
+  S.isCreditSale=!isPaid;
+  const{sub,disc,extra,total}=getTotals();
+  $('co-items').textContent=S.cart.reduce((s,i)=>s+i.qty,0);
+  $('co-sub').textContent=fmt(sub);$('co-disc').textContent='-'+fmt(disc);
+  $('co-extra').textContent='+'+fmt(extra);$('co-total').textContent=fmt(total);
+  $('co-credit').style.display=isPaid?'none':'block';
+  $('co-paid').style.display=isPaid?'block':'none';
+  $('cust-dl').innerHTML=S.customers.map(c=>`<option value="${c.name}">`).join('');
+  showModal('m-checkout');
+}
+function confirmSale(){
+  const{sub,disc,extra,total}=getTotals();
+  let custName='Walk-in';
+  if(S.isCreditSale){
+    const n=$('co-cname').value.trim();
+    if(!n){notify('Required','Enter customer name','warning');return;}
+    custName=n;
+    let cust=S.customers.find(c=>c.name.toLowerCase()===n.toLowerCase());
+    if(!cust){cust={id:S.ids.cust++,name:n,phone:$('co-cphone').value,email:'',pending:0,sales:[]};S.customers.push(cust);notify('Customer Created',`Card created for ${n}`,'success');}
+    cust.pending+=total;cust.sales.push({date:new Date().toLocaleDateString(),amount:total});
+  }
+  S.cart.forEach(item=>{const p=S.products.find(x=>x.id===item.id);if(p)p.stock-=item.qty;});
+  const extraParts=[];
+  const l0=$('el0').value,a0=parseFloat($('ea0').value)||0;
+  const l1=$('el1').value,a1=parseFloat($('ea1').value)||0;
+  if(a0)extraParts.push(`${l0||'Extra'}: ₹${a0}`);
+  if(a1)extraParts.push(`${l1||'Extra'}: ₹${a1}`);
+  const saleDate=$('pos-date').value?new Date($('pos-date').value).toLocaleDateString('en-IN'):new Date().toLocaleDateString('en-IN');
+  S.sales.push({id:S.ids.sale++,date:saleDate,customer:custName,place:$('pos-place').value.trim(),
+    items:S.cart.map(i=>`${i.qty}x ${i.name}`).join(', '),sub,disc,extraStr:extraParts.join(', '),extraAmt:extra,total,status:S.isCreditSale?'Credit':'Paid'});
+  notify('Sale Done!',`${fmt(total)} ${S.isCreditSale?'credit to '+custName:'received'}`,'success');
+  clearCart();hideModal('m-checkout');cartOpen=false;$('cart-panel').classList.remove('open');updateDash();
+}
+
+// ===== INVENTORY =====
+function openProdModal(id=null){
+  if(!S.categories.length){notify('No Categories','Add categories first','warning');showModal('m-cats');return;}
+  $('prod-id').value=id||'';$('prod-title').textContent=id?'📦 Edit Product':'📦 Add Product';
+  fillCatSelect('prod-cat');
+  if(id){
+    const p=S.products.find(x=>x.id===id);
+    $('prod-name').value=p.name;$('prod-cat').value=p.cat;
+    $('prod-stock').value=p.stock;$('prod-low').value=p.low;
+    const prev=$('prod-img-prev');
+    if(p.img){prev.src=p.img;prev.style.display='block';}else prev.style.display='none';
+  } else {
+    ['prod-name','prod-stock','prod-low'].forEach(i=>$(i).value='');
+    $('prod-img-prev').style.display='none';
+  }
+  showModal('m-prod');
+}
+function prevImg(inp){
+  const f=inp.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=e=>{const p=$('prod-img-prev');p.src=e.target.result;p.style.display='block';};
+  r.readAsDataURL(f);
+}
+function saveProd(){
+  const id=parseInt($('prod-id').value)||null;
+  const name=$('prod-name').value.trim();
+  if(!name){notify('Error','Product name required','error');return;}
+  const prev=$('prod-img-prev');
+  const img=prev.style.display==='none'?null:prev.src;
+  const data={name,cat:$('prod-cat').value,stock:parseInt($('prod-stock').value)||0,low:parseInt($('prod-low').value)||5,img};
+  if(id){Object.assign(S.products.find(x=>x.id===id),data);notify('Updated',name,'success');}
+  else{S.products.push({id:S.ids.prod++,...data});notify('Added',name+' added','success');}
+  hideModal('m-prod');renderInv('');
+}
+function delProd(id){
+  if(!confirm('Delete this product?'))return;
+  S.products=S.products.filter(x=>x.id!==id);renderInv('');notify('Deleted','Product removed','info');
+}
+function renderInv(q=''){
+  const prods=S.products.filter(p=>p.name.toLowerCase().includes(q.toLowerCase()));
+  $('inv-body').innerHTML=prods.map(p=>{
+    const low=p.stock<=p.low;
+    return`<tr>
+      <td>${p.img?`<img src="${p.img}" style="width:36px;height:36px;border-radius:6px;object-fit:cover;">`:`<div style="width:36px;height:36px;border-radius:6px;background:var(--s3);display:flex;align-items:center;justify-content:center;">📦</div>`}</td>
+      <td style="font-weight:600;">${p.name}</td>
+      <td><span class="pill pill-b">${p.cat}</span></td>
+      <td style="font-weight:700;color:${low?'var(--red)':'var(--grn)'};">${p.stock}</td>
+      <td><span class="pill ${low?'pill-r':'pill-g'}">${low?'⚠️ Low':'✓ OK'}</span></td>
+      <td style="white-space:nowrap;"><button class="btn btn-ghost btn-xs" onclick="openProdModal(${p.id})">✏️</button> <button class="btn btn-r btn-xs" onclick="delProd(${p.id})">🗑️</button></td>
+    </tr>`;
+  }).join('');
+  if(!prods.length)$('inv-body').innerHTML='<tr><td colspan="6" style="text-align:center;color:var(--t3);padding:30px;">No products found</td></tr>';
+}
+
+// ===== PURCHASE =====
+let purItemCount=0;
+function openPurModal(){
+  purItemCount=0;$('pur-item-list').innerHTML='';
+  $('pur-supp').value='';$('pur-total').value='';$('pur-paid').value='';
+  $('pur-pend-disp').textContent='₹0.00';
+  $('supp-dl').innerHTML=S.suppliers.map(s=>`<option value="${s.name}">`).join('');
+  addPurItem();showModal('m-pur');
+}
+function addPurItem(){
+  const id=purItemCount++;
+  const row=document.createElement('div');
+  row.id=`pur-row-${id}`;row.className='pur-row';
+  row.innerHTML=`<input placeholder="Item name" id="pi-name-${id}" style="font-size:13px;"><input type="number" placeholder="Qty" id="pi-qty-${id}" min="1" style="font-size:13px;"><button onclick="document.getElementById('pur-row-${id}').remove()" style="background:none;border:none;color:var(--red);cursor:pointer;font-size:18px;font-weight:700;padding:0;">✕</button>`;
+  $('pur-item-list').appendChild(row);
+}
+function getPurItems(){
+  const rows=$('pur-item-list').querySelectorAll('[id^="pur-row-"]');
+  const items=[];
+  rows.forEach(row=>{
+    const idx=row.id.replace('pur-row-','');
+    const name=(document.getElementById(`pi-name-${idx}`)?.value||'').trim();
+    const qty=parseInt(document.getElementById(`pi-qty-${idx}`)?.value)||1;
+    if(name)items.push({name,qty});
+  });
+  return items;
+}
+function calcPurPend(){
+  const t=parseFloat($('pur-total').value)||0;
+  const p=parseFloat($('pur-paid').value)||0;
+  $('pur-pend-disp').textContent=fmt(Math.max(0,t-p));
+}
+function savePur(){
+  const supp=$('pur-supp').value.trim();
+  if(!supp){notify('Error','Supplier required','error');return;}
+  const items=getPurItems();
+  if(!items.length){notify('Error','Add at least one item','error');return;}
+  const total=parseFloat($('pur-total').value)||0;
+  const paid=parseFloat($('pur-paid').value)||0;
+  const pend=Math.max(0,total-paid);
+  const purId=S.ids.pur++;
+  if(pend>0){
+    let s=S.suppliers.find(x=>x.name.toLowerCase()===supp.toLowerCase());
+    if(!s){s={id:S.ids.supp++,name:supp,phone:'',email:'',pending:0,purchases:[]};S.suppliers.push(s);notify('Supplier Created',`Card created for ${supp}`,'success');}
+    s.pending+=pend;s.purchases.push({purId,date:new Date().toLocaleDateString(),amount:pend});
+  }
+  S.purchases.push({id:purId,date:new Date().toLocaleDateString(),supplier:supp,items,total,paid,pend,status:pend===0?'Paid':paid===0?'Unpaid':'Partial'});
+  items.forEach(item=>{
+    if(item.name.toLowerCase().includes('cement')){
+      let cProd=S.products.find(p=>p.name.toLowerCase().includes('cement'));
+      if(!cProd){const cat=S.categories[0]||'General';cProd={id:S.ids.prod++,name:'Cement',cat,stock:0,low:10,img:null};S.products.push(cProd);notify('Auto-created','Cement added to inventory','info');}
+      cProd.stock+=item.qty;notify('Cement Stock ↑',`+${item.qty} bags → Total: ${cProd.stock} bags`,'success');
+    }
+  });
+  notify('Purchase Saved',`${supp} — ${fmtK(total)}`,'success');
+  hideModal('m-pur');renderPur();updateDash();
+}
+function renderPur(){
+  const tot=S.purchases.reduce((s,p)=>s+p.total,0);
+  const pend=S.purchases.reduce((s,p)=>s+p.pend,0);
+  $('pur-tot').textContent=fmtK(tot);$('pur-pend').textContent=fmtK(pend);
+  $('pur-body').innerHTML=S.purchases.map(p=>`<tr>
+    <td>${p.date}</td><td style="font-weight:600;">${p.supplier}</td>
+    <td style="font-size:11px;color:var(--t2);">${Array.isArray(p.items)?p.items.map(i=>`${i.qty}x ${i.name}`).join(', '):(p.items||'—')}</td>
+    <td style="font-family:monospace;">${fmtK(p.total)}</td>
+    <td style="font-family:monospace;color:var(--grn);">${fmtK(p.paid)}</td>
+    <td style="font-family:monospace;color:var(--red);">${fmtK(p.pend)}</td>
+    <td><span class="pill ${p.status==='Paid'?'pill-g':p.status==='Unpaid'?'pill-r':'pill-y'}">${p.status}</span></td>
+    <td>${p.pend>0?`<button class="btn btn-g btn-xs" data-action="pay-pur" data-id="${p.id}">Pay</button>`:'—'}</td>
+  </tr>`).join('');
+  if(!S.purchases.length)$('pur-body').innerHTML='<tr><td colspan="8" style="text-align:center;color:var(--t3);padding:30px;">No purchases yet</td></tr>';
+}
+
+// ===== EXPENSES =====
+function selCat(el){document.querySelectorAll('.etag').forEach(t=>t.classList.remove('sel'));el.classList.add('sel');}
+function saveExp(){
+  const desc=$('exp-desc').value.trim();
+  const amt=parseFloat($('exp-amt').value)||0;
+  if(!desc||!amt){notify('Error','Description & amount required','error');return;}
+  const cat=document.querySelector('.etag.sel')?.dataset.cat||'Other';
+  S.expenses.push({id:S.ids.exp++,date:new Date().toLocaleDateString(),desc,amount:amt,cat});
+  notify('Added',`${fmtK(amt)} — ${cat}`,'success');
+  $('exp-desc').value='';$('exp-amt').value='';hideModal('m-exp');renderExp();updateDash();
+}
+function delExp(id){S.expenses=S.expenses.filter(x=>x.id!==id);renderExp();notify('Deleted','Removed','info');}
+function renderExp(){
+  const tot=S.expenses.reduce((s,e)=>s+e.amount,0);
+  $('exp-all').textContent=fmtK(tot);
+  const now=new Date();
+  const mo=S.expenses.filter(e=>{const d=new Date(e.date);return d.getMonth()===now.getMonth()&&d.getFullYear()===now.getFullYear();}).reduce((s,e)=>s+e.amount,0);
+  $('exp-mo').textContent=fmtK(mo);
+  const cats={};S.expenses.forEach(e=>cats[e.cat]=(cats[e.cat]||0)+e.amount);
+  const top=Object.entries(cats).sort((a,b)=>b[1]-a[1])[0];
+  $('exp-top').textContent=top?`${top[0]} (${fmtK(top[1])})`:'—';
+  const cc={Rent:'pill-b',Utilities:'pill-y',Salaries:'pill-g',Transport:'pill-gr',Marketing:'pill-r',Supplies:'pill-gr',Other:'pill-gr'};
+  $('exp-body').innerHTML=S.expenses.map(e=>`<tr>
+    <td>${e.date}</td><td style="font-weight:600;">${e.desc}</td>
+    <td><span class="pill ${cc[e.cat]||'pill-gr'}">${e.cat}</span></td>
+    <td style="font-family:monospace;color:var(--red);">${fmtK(e.amount)}</td>
+    <td><button class="btn btn-r btn-xs" onclick="delExp(${e.id})">🗑️</button></td>
+  </tr>`).join('');
+  if(!S.expenses.length)$('exp-body').innerHTML='<tr><td colspan="5" style="text-align:center;color:var(--t3);padding:30px;">No expenses</td></tr>';
+}
+
+// ===== CUSTOMERS =====
+function saveNewCust(){
+  const name=$('ac-name').value.trim();
+  if(!name){notify('Error','Name required','error');return;}
+  S.customers.push({id:S.ids.cust++,name,phone:$('ac-phone').value,email:$('ac-email').value,pending:0,sales:[]});
+  notify('Added',name,'success');hideModal('m-acust');renderCusts();
+}
+function renderCusts(){
+  const el=$('cust-cards');
+  if(!S.customers.length){el.innerHTML='<div style="color:var(--t3);text-align:center;padding:40px;grid-column:1/-1;">No customers yet.</div>';return;}
+  const cols=['#4f8ef7','#10d97e','#f7c44f','#7c3aed','#f74f6a','#f7834f'];
+  el.innerHTML=S.customers.map(c=>{
+    const init=c.name.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2);
+    const col=cols[c.id%cols.length];
+    return`<div class="ent-card">
+      <div class="ent-hdr">
+        <div class="avatar" style="background:${col}22;color:${col};">${init}</div>
+        <div><div style="font-weight:700;">${c.name}</div><div class="t-sm">${c.phone||'No phone'}</div></div>
+      </div>
+      <div class="ent-body">
+        <div class="fb mb14">
+          <div><div class="t-sm">Pending</div><div class="pending-amt">${fmtK(c.pending)}</div></div>
+          <div><div class="t-sm">Sales</div><div style="font-weight:700;font-family:monospace;">${c.sales.length}</div></div>
+        </div>
+        ${c.sales.length?`<div class="t-sm">Last: ${c.sales.at(-1).date} — ${fmtK(c.sales.at(-1).amount)}</div>`:''}
+      </div>
+      <div class="ent-ftr">
+        ${c.pending>0?`<button class="btn btn-g btn-sm" data-action="collect-cust" data-id="${c.id}">💳 Collect</button>`:`<span class="pill pill-g">✓ No Dues</span>`}
+        <button class="btn btn-r btn-xs" data-action="del-cust" data-id="${c.id}">🗑️</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ===== SUPPLIERS =====
+function saveNewSupp(){
+  const name=$('as-name').value.trim();
+  if(!name){notify('Error','Name required','error');return;}
+  S.suppliers.push({id:S.ids.supp++,name,phone:$('as-phone').value,email:$('as-email').value,pending:0,purchases:[]});
+  notify('Added',name,'success');hideModal('m-asupp');renderSupps();
+}
+function renderSupps(){
+  const el=$('supp-cards');
+  if(!S.suppliers.length){el.innerHTML='<div style="color:var(--t3);text-align:center;padding:40px;grid-column:1/-1;">No suppliers yet.</div>';return;}
+  const cols=['#f7834f','#7c3aed','#4f8ef7','#10d97e','#f7c44f','#f74f6a'];
+  el.innerHTML=S.suppliers.map(s=>{
+    const init=s.name.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2);
+    const col=cols[s.id%cols.length];
+    return`<div class="ent-card">
+      <div class="ent-hdr">
+        <div class="avatar" style="background:${col}22;color:${col};">${init}</div>
+        <div><div style="font-weight:700;">${s.name}</div><div class="t-sm">${s.phone||'No phone'}</div></div>
+      </div>
+      <div class="ent-body">
+        <div class="fb mb14">
+          <div><div class="t-sm">Pending</div><div class="pending-amt">${fmtK(s.pending)}</div></div>
+          <div><div class="t-sm">Orders</div><div style="font-weight:700;font-family:monospace;">${s.purchases.length}</div></div>
+        </div>
+        ${s.purchases.length?`<div class="t-sm">Last: ${s.purchases.at(-1).date} — ${fmtK(s.purchases.at(-1).amount)}</div>`:''}
+      </div>
+      <div class="ent-ftr">
+        ${s.pending>0?`<button class="btn btn-g btn-sm" data-action="pay-supp" data-id="${s.id}">💳 Pay</button>`:`<span class="pill pill-g">✓ No Dues</span>`}
+        <button class="btn btn-r btn-xs" data-action="del-supp" data-id="${s.id}">🗑️</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ===== PAYMENTS =====
+function openPay(type,id,cur,title){
+  $('pay-title').textContent=title;$('pay-cur').textContent=fmtK(cur);
+  $('pay-amt').value='';$('pay-type').value=type;$('pay-id').value=id;
+  showModal('m-pay');
+}
+function recordPay(){
+  const type=$('pay-type').value;
+  const id=parseInt($('pay-id').value);
+  const amt=parseFloat($('pay-amt').value)||0;
+  if(!amt){notify('Error','Enter amount','error');return;}
+  if(type==='customer'){
+    const c=S.customers.find(x=>x.id===id);
+    const paid=Math.min(amt,c.pending);c.pending=Math.max(0,c.pending-paid);
+    S.sales.push({id:S.ids.sale++,date:new Date().toLocaleDateString(),customer:c.name,items:'Payment collected',sub:paid,disc:0,extraStr:'',extraAmt:0,total:paid,status:'Paid'});
+    notify('Collected',`${fmtK(paid)} from ${c.name}`,'success');
+    hideModal('m-pay');renderCusts();
+  } else if(type==='supplier'){
+    const s=S.suppliers.find(x=>x.id===id);
+    const paid=Math.min(amt,s.pending);s.pending=Math.max(0,s.pending-paid);
+    let remaining=paid;
+    for(const p of S.purchases.filter(p=>p.supplier.toLowerCase()===s.name.toLowerCase()&&p.pend>0)){
+      if(remaining<=0)break;const apply=Math.min(remaining,p.pend);
+      p.paid+=apply;p.pend-=apply;p.status=p.pend===0?'Paid':'Partial';remaining-=apply;
+    }
+    notify('Paid',`${fmtK(paid)} to ${s.name}`,'success');hideModal('m-pay');renderSupps();
+  } else if(type==='purchase'){
+    const p=S.purchases.find(x=>x.id===id);
+    const paid=Math.min(amt,p.pend);p.paid+=paid;p.pend-=paid;p.status=p.pend===0?'Paid':'Partial';
+    const s=S.suppliers.find(x=>x.name.toLowerCase()===p.supplier.toLowerCase());
+    if(s)s.pending=Math.max(0,s.pending-paid);
+    notify('Recorded',`${fmtK(paid)} paid`,'success');hideModal('m-pay');renderPur();
+  }
+  updateDash();
+}
+
+// ===== EVENT DELEGATION =====
+document.addEventListener('click',function(e){
+  const btn=e.target.closest('[data-action]');if(!btn)return;
+  const action=btn.dataset.action;const id=parseInt(btn.dataset.id);
+  if(action==='del-cust'){if(!confirm('Delete this customer?'))return;S.customers=S.customers.filter(x=>x.id!==id);renderCusts();notify('Deleted','Removed','info');}
+  else if(action==='del-supp'){if(!confirm('Delete this supplier?'))return;S.suppliers=S.suppliers.filter(x=>x.id!==id);renderSupps();notify('Deleted','Removed','info');}
+  else if(action==='collect-cust'){const c=S.customers.find(x=>x.id===id);openPay('customer',id,c.pending,`Collect from ${c.name}`);}
+  else if(action==='pay-supp'){const s=S.suppliers.find(x=>x.id===id);openPay('supplier',id,s.pending,`Pay ${s.name}`);}
+  else if(action==='pay-pur'){const p=S.purchases.find(x=>x.id===id);openPay('purchase',id,p.pend,`Pay — ${p.supplier}`);}
+});
+
+// ===== SALES HISTORY =====
+function renderSales(){
+  $('sales-body').innerHTML=[...S.sales].reverse().map(s=>`<tr>
+    <td style="font-family:monospace;font-size:11px;">#${String(s.id).padStart(4,'0')}</td>
+    <td>${s.date}</td><td style="font-weight:600;">${s.customer}</td>
+    <td style="font-size:11px;color:var(--t2);max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${s.items}</td>
+    <td style="font-family:monospace;">${fmtK(s.sub)}</td>
+    <td style="font-family:monospace;color:var(--grn);">-${fmtK(s.disc)}</td>
+    <td style="font-size:11px;color:var(--t2);">${s.extraStr||'—'}</td>
+    <td style="font-family:monospace;font-weight:700;">${fmtK(s.total)}</td>
+    <td><span class="pill ${s.status==='Paid'?'pill-g':'pill-r'}">${s.status}</span></td>
+  </tr>`).join('');
+  if(!S.sales.length)$('sales-body').innerHTML='<tr><td colspan="9" style="text-align:center;color:var(--t3);padding:30px;">No sales yet</td></tr>';
+}
+
+// ===== LABOUR =====
+function calcLabTotal(){
+  const g=id=>parseFloat($(id).value)||0;
+  const labCost=g('lab-qty')*g('lab-wage');
+  const cCost=g('lab-cement-qty')*g('lab-cement-rate');
+  const bCost=g('lab-block-qty')*g('lab-block-rate');
+  const pCost=g('lab-paver-qty')*g('lab-paver-rate');
+  const mhcCost=g('lab-mhc-qty')*g('lab-mhc-rate');
+  const vCost=g('lab-vehicle-trip')*g('lab-vehicle-rate');
+  const total=labCost+cCost+bCost+pCost+mhcCost+vCost;
+  $('lb-labour').textContent=fmtK(labCost);$('lb-cement').textContent=fmtK(cCost);
+  $('lb-block').textContent=fmtK(bCost);$('lb-paver').textContent=fmtK(pCost);
+  $('lb-mhc').textContent=fmtK(mhcCost);$('lb-vehicle').textContent=fmtK(vCost);
+  $('lab-total-preview').textContent=fmt(total);
+}
+function saveLab(){
+  const gi=id=>parseInt($(id).value)||0;const gf=id=>parseFloat($(id).value)||0;
+  const desc=$('lab-desc').value.trim();const date=$('lab-date').value;
+  const labQty=gi('lab-qty'),labWage=gf('lab-wage');
+  const cQty=gi('lab-cement-qty'),cRate=gf('lab-cement-rate');
+  const bQty=gi('lab-block-qty'),bRate=gf('lab-block-rate');
+  const pQty=gi('lab-paver-qty'),pRate=gf('lab-paver-rate');
+  const mhcQty=gi('lab-mhc-qty'),mhcRate=gf('lab-mhc-rate');
+  const vTrips=gi('lab-vehicle-trip'),vRate=gf('lab-vehicle-rate');
+  if(!desc){notify('Error','Work description required','error');return;}
+  if(!date){notify('Error','Date required','error');return;}
+  if(!labQty&&!cQty&&!bQty&&!pQty&&!mhcQty&&!vTrips){notify('Error','Add at least one quantity','error');return;}
+  const labCost=labQty*labWage,cCost=cQty*cRate,bCost=bQty*bRate,pCost=pQty*pRate,mhcCost=mhcQty*mhcRate,vCost=vTrips*vRate;
+  const total=labCost+cCost+bCost+pCost+mhcCost+vCost;
+  S.labour.push({id:S.ids.lab++,date,desc,labQty,labWage,labCost,cQty,cRate,cCost,bQty,bRate,bCost,pQty,pRate,pCost,mhcQty,mhcRate,mhcCost,vTrips,vRate,vCost,total});
+  if(cQty>0){
+    const cProd=S.products.find(p=>p.name.toLowerCase().includes('cement'));
+    if(cProd){const before=cProd.stock;cProd.stock=Math.max(0,cProd.stock-cQty);notify('Cement Stock ↓',`-${before-cProd.stock} bags used → ${cProd.stock} remaining`,cProd.stock<=cProd.low?'warning':'info');}
+  }
+  notify('Saved',`Total: ${fmtK(total)}`,'success');
+  ['lab-desc','lab-qty','lab-wage','lab-cement-qty','lab-cement-rate','lab-block-qty','lab-block-rate','lab-paver-qty','lab-paver-rate','lab-mhc-qty','lab-mhc-rate','lab-vehicle-trip','lab-vehicle-rate','lab-date'].forEach(i=>$(i).value='');
+  ['lb-labour','lb-cement','lb-block','lb-paver','lb-mhc','lb-vehicle'].forEach(i=>$(i).textContent='₹0');
+  $('lab-total-preview').textContent='₹0.00';
+  hideModal('m-lab');renderLab();updateDash();
+}
+function delLab(id){
+  if(!confirm('Delete this entry?'))return;
+  S.labour=S.labour.filter(x=>x.id!==id);renderLab();updateDash();notify('Deleted','Entry removed','info');
+}
+function renderLab(){
+  const tot=S.labour.reduce((s,l)=>s+l.total,0);
+  const workers=S.labour.reduce((s,l)=>s+l.labQty,0);
+  const cement=S.labour.reduce((s,l)=>s+(l.cQty||0),0);
+  const blocks=S.labour.reduce((s,l)=>s+(l.bQty||0),0);
+  const pavers=S.labour.reduce((s,l)=>s+(l.pQty||0),0);
+  $('lab-total').textContent=fmtK(tot);$('lab-days').textContent=workers;
+  $('lab-cement').textContent=cement+' bags';$('lab-blocks').textContent=blocks+' / '+pavers;
+  $('lab-body').innerHTML=[...S.labour].reverse().map(l=>`<tr>
+    <td>${l.date}</td><td style="font-weight:600;max-width:100px;">${l.desc}</td>
+    <td style="font-size:11px;">${l.labQty?`<b style="color:var(--acc);">${l.labQty}</b><small style="color:var(--t2);"> ×${fmtK(l.labWage)}</small>`:'—'}</td>
+    <td style="font-size:11px;">${l.cQty?`<b style="color:var(--ylw);">${l.cQty}</b><small style="color:var(--t2);"> ×${fmtK(l.cRate)}</small>`:'—'}</td>
+    <td style="font-size:11px;">${l.bQty?`<b style="color:var(--grn);">${l.bQty}</b>`:'—'}</td>
+    <td style="font-size:11px;">${l.pQty?`<b style="color:var(--grn);">${l.pQty}</b>`:'—'}</td>
+    <td style="font-size:11px;">${l.mhcQty?`<b>${l.mhcQty}</b>`:'—'}</td>
+    <td style="font-size:11px;">${l.vTrips?`<b>${l.vTrips}</b>`:'—'}</td>
+    <td style="font-family:monospace;color:var(--acc);">${fmtK(l.labCost)}</td>
+    <td style="font-family:monospace;color:var(--ylw);">${fmtK((l.cCost||0)+(l.bCost||0)+(l.pCost||0))}</td>
+    <td style="font-family:monospace;color:var(--grn);">${fmtK(l.mhcCost||0)}</td>
+    <td style="font-family:monospace;color:var(--grn);">${fmtK(l.vCost||0)}</td>
+    <td style="font-family:monospace;font-weight:700;color:var(--grn);">${fmtK(l.total)}</td>
+    <td><button class="btn btn-r btn-xs" onclick="delLab(${l.id})">🗑️</button></td>
+  </tr>`).join('');
+  if(!S.labour.length)$('lab-body').innerHTML='<tr><td colspan="14" style="text-align:center;color:var(--t3);padding:30px;">No labour entries yet</td></tr>';
+}
+
+// ===== PRINT LABOUR =====
+function printLabourReport(){
+  if(!S.labour.length){notify('Empty','No entries to print','warning');return;}
+  const loc=n=>n.toLocaleString('en-IN');
+  const tot={workers:S.labour.reduce((s,l)=>s+l.labQty,0),cement:S.labour.reduce((s,l)=>s+(l.cQty||0),0),block:S.labour.reduce((s,l)=>s+(l.bQty||0),0),paver:S.labour.reduce((s,l)=>s+(l.pQty||0),0),mhc:S.labour.reduce((s,l)=>s+(l.mhcQty||0),0),vehicle:S.labour.reduce((s,l)=>s+(l.vTrips||0),0),labCost:S.labour.reduce((s,l)=>s+(l.labCost||0),0),matCost:S.labour.reduce((s,l)=>s+(l.cCost||0)+(l.bCost||0)+(l.pCost||0),0),mhcCost:S.labour.reduce((s,l)=>s+(l.mhcCost||0),0),vCost:S.labour.reduce((s,l)=>s+(l.vCost||0),0),all:S.labour.reduce((s,l)=>s+l.total,0)};
+  const rows=[...S.labour].reverse().map((l,i)=>`<tr><td>${i+1}</td><td>${l.date}</td><td>${l.desc}</td><td>${l.labQty||'—'}${l.labQty?'<br><small>×Rs.'+loc(l.labWage||0)+'</small>':''}</td><td>${l.cQty||'—'}</td><td>${l.bQty||'—'}</td><td>${l.pQty||'—'}</td><td>${l.mhcQty||'—'}</td><td>${l.vTrips||'—'}</td><td>Rs.${loc(l.labCost||0)}</td><td>Rs.${loc((l.cCost||0)+(l.bCost||0)+(l.pCost||0))}</td><td>Rs.${loc(l.mhcCost||0)}</td><td>Rs.${loc(l.vCost||0)}</td><td><b>Rs.${loc(l.total)}</b></td></tr>`).join('');
+  const doc=`<!DOCTYPE html><html><head><title>Labour Report</title><style>*{margin:0;padding:0;box-sizing:border-box;}body{font-family:Arial,sans-serif;font-size:10px;padding:14px;}.hdr{text-align:center;border-bottom:2px solid #111;padding-bottom:10px;margin-bottom:12px;}.hdr h1{font-size:18px;font-weight:700;}table{width:100%;border-collapse:collapse;margin-bottom:12px;}th{background:#f0f0f0;padding:5px;text-align:left;font-size:9px;border:1px solid #ccc;}td{padding:4px 5px;border:1px solid #ddd;font-size:10px;}.tr td{background:#f0f0f0;font-weight:700;border-top:2px solid #111;}small{font-size:8px;color:#777;}.sum{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;}.sb{background:#f9f9f9;border:1px solid #ddd;border-radius:4px;padding:6px 10px;flex:1;min-width:80px;}.sl{font-size:8px;color:#777;text-transform:uppercase;}.sv{font-size:13px;font-weight:700;}@media print{body{padding:4px;}}</style></head><body><div class="hdr"><h1>GEMS INDUSTRIES — Labour Report</h1><p>Printed: ${new Date().toLocaleDateString('en-IN')}</p></div><div class="sum">${[['Total Workers',tot.workers],['Cement',tot.cement+' bags'],['Blocks',tot.block],['Pavers',tot.paver],['MHC',tot.mhc],['Vehicles',tot.vehicle],['Grand Total','Rs.'+loc(tot.all)]].map(([l,v])=>`<div class="sb"><div class="sl">${l}</div><div class="sv">${v}</div></div>`).join('')}</div><table><thead><tr><th>#</th><th>Date</th><th>Work</th><th>Labour</th><th>Cement</th><th>Block</th><th>Paver</th><th>MHC</th><th>Vehicle</th><th>Labour Rs.</th><th>Material Rs.</th><th>MHC Rs.</th><th>Vehicle Rs.</th><th>Total Rs.</th></tr></thead><tbody>${rows}<tr class="tr"><td colspan="3">TOTALS</td><td>${tot.workers}</td><td>${tot.cement}</td><td>${tot.block}</td><td>${tot.paver}</td><td>${tot.mhc}</td><td>${tot.vehicle}</td><td>Rs.${loc(tot.labCost)}</td><td>Rs.${loc(tot.matCost)}</td><td>Rs.${loc(tot.mhcCost)}</td><td>Rs.${loc(tot.vCost)}</td><td>Rs.${loc(tot.all)}</td></tr></tbody></table></body></html>`;
+  const w=window.open('','_blank','width=1100,height=700');w.document.write(doc);w.document.close();setTimeout(()=>w.print(),500);
+}
+
+// ===== DASHBOARD =====
+function updateDash(){
+  const rev=S.sales.filter(s=>s.status==='Paid').reduce((s,x)=>s+x.total,0);
+  $('d-rev').textContent=fmtK(rev);
+  $('d-cp').textContent=fmtK(S.customers.reduce((s,c)=>s+c.pending,0));
+  $('d-sp').textContent=fmtK(S.suppliers.reduce((s,x)=>s+x.pending,0));
+  const purTotal=S.purchases.reduce((s,p)=>s+p.total,0);
+  const expTotal=S.expenses.reduce((s,e)=>s+e.amount,0);
+  const labTotal=S.labour.reduce((s,l)=>s+l.total,0);
+  $('d-pur-tot').textContent=fmtK(purTotal);$('d-exp-tot').textContent=fmtK(expTotal);$('d-lab-tot').textContent=fmtK(labTotal);
+  $('d-exp').textContent=fmtK(purTotal+expTotal+labTotal);
+  const ds=$('d-sales');
+  if(S.sales.length){
+    ds.innerHTML=`<table style="width:100%;font-size:12px;"><tbody>${[...S.sales].slice(-5).reverse().map(s=>`<tr><td style="padding:5px 0;">${s.customer}</td><td style="color:var(--t2);overflow:hidden;text-overflow:ellipsis;max-width:100px;">${s.items}</td><td style="text-align:right;font-family:monospace;color:${s.status==='Paid'?'var(--grn)':'var(--red)'};">${fmtK(s.total)}</td></tr>`).join('')}</tbody></table>`;
+  } else ds.textContent='No sales yet.';
+  const low=S.products.filter(p=>p.stock<=p.low);
+  const dl=$('d-low');
+  if(low.length){dl.innerHTML=low.map(p=>`<div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--bd);font-size:12px;"><span>${p.name}</span><span style="color:var(--red);font-weight:700;">${p.stock} left</span></div>`).join('');}
+  else dl.textContent='All well stocked.';
+}
+
+// ===== PRINT BILL =====
+function printBill(){
+  if(!S.cart.length){notify('Empty','Add products first','warning');return;}
+  const{sub,disc,extra,total}=getTotals();
+  const date=$('pos-date').value?new Date($('pos-date').value).toLocaleDateString('en-IN'):new Date().toLocaleDateString('en-IN');
+  const custName=$('pos-cust-name').value.trim();const place=$('pos-place').value.trim();
+  const billNo='BILL-'+String(S.ids.sale).padStart(4,'0');
+  const extras=[];const l0=$('el0').value,a0=parseFloat($('ea0').value)||0;const l1=$('el1').value,a1=parseFloat($('ea1').value)||0;
+  if(a0)extras.push(`<tr><td>${l0||'Extra'}</td><td style="text-align:right;">₹${a0.toLocaleString('en-IN')}</td></tr>`);
+  if(a1)extras.push(`<tr><td>${l1||'Extra'}</td><td style="text-align:right;">₹${a1.toLocaleString('en-IN')}</td></tr>`);
+  const itemRows=S.cart.map(item=>{const prod=S.products.find(p=>p.id===item.id);return`<tr><td><b>${item.name}</b>${prod?`<br><small>${prod.cat}</small>`:''}<br><small>@ ₹${(item.price||0).toLocaleString('en-IN')}</small></td><td style="text-align:center;">${item.qty}</td><td style="text-align:right;">₹${((item.price||0)*item.qty).toLocaleString('en-IN')}</td></tr>`;}).join('');
+  const html=`<!DOCTYPE html><html><head><title>${billNo}</title><style>*{margin:0;padding:0;box-sizing:border-box;}body{font-family:'Courier New',monospace;font-size:13px;padding:20px;max-width:320px;margin:auto;}h2{text-align:center;font-size:18px;letter-spacing:2px;margin-bottom:4px;}.sub{text-align:center;font-size:11px;color:#666;margin-bottom:4px;}.cust{text-align:center;font-size:12px;font-weight:bold;margin-bottom:12px;}.divider{border-top:1px dashed #000;margin:10px 0;}table{width:100%;border-collapse:collapse;}td{padding:3px 0;font-size:12px;vertical-align:top;}.totals td:last-child{text-align:right;font-weight:bold;}.grand td{font-size:15px;font-weight:bold;border-top:1px solid #000;padding-top:6px;}.footer{text-align:center;margin-top:14px;font-size:11px;color:#666;}small{font-size:10px;color:#888;}@media print{body{padding:4px;}}</style></head><body><h2>GEMS INDUSTRIES</h2><div class="sub">Bill No: ${billNo} | ${date}</div>${custName?`<div class="cust">To: ${custName}${place?' — '+place:''}</div>`:(place?`<div class="sub">Place: ${place}</div>`:'')}<div class="divider"></div><table><thead><tr><td>Item</td><td style="text-align:center;width:30px;">Qty</td><td style="text-align:right;">Amt</td></tr></thead><tr><td colspan="3"><div class="divider" style="margin:4px 0;"></div></td></tr>${itemRows}</table><div class="divider"></div><table class="totals"><tr><td>Subtotal</td><td>₹${sub.toLocaleString('en-IN')}</td></tr>${disc>0?`<tr><td>Discount</td><td>-₹${disc.toLocaleString('en-IN')}</td></tr>`:''}${extras.join('')}<tr class="grand"><td>TOTAL</td><td>₹${total.toLocaleString('en-IN')}</td></tr></table><div class="footer">Thank you!<br>— Gems Industries —</div></body></html>`;
+  const w=window.open('','_blank','width=400,height=600');w.document.write(html);w.document.close();setTimeout(()=>w.print(),400);
+}
+
+// ===== INIT =====
+$('topdate').textContent=new Date().toLocaleDateString('en-IN',{weekday:'short',month:'short',day:'numeric'});
+$('pos-date').value=new Date().toISOString().split('T')[0];
+updateDash();
+</script>
+</body>
+</html>
